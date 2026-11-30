@@ -150,6 +150,10 @@ export function pickStyle(db: DB, monthId: string) {
   return pool[Math.floor(Math.random() * pool.length)]
 }
 
+/** Mida màxima del prompt: la funció acta-ia en rebutja de més de 20.000 caràcters */
+const AI_PROMPT_MAX = 19000
+const cut = (t: string, n: number) => (t.length > n ? `${t.slice(0, n - 1)}…` : t)
+
 /** Prompt per a la IA (automàtica amb Gemini o per enganxar a ChatGPT/Claude) */
 export function aiPrompt(db: DB, monthId: string, style = AI_STYLES[Math.floor(Math.random() * AI_STYLES.length)]) {
   const name = (id: string) => displayName(memberById(db, id))
@@ -164,7 +168,7 @@ export function aiPrompt(db: DB, monthId: string, style = AI_STYLES[Math.floor(M
   const winnerLine = (list: typeof mvp, type: 'mvp' | 'anti') =>
     list.map((a) => `${name(a.member_id)} (${a.votes != null ? `${a.votes} vots; ` : ''}${awardsOf(db, a.member_id)[type].length}a vegada en total)`).join(' i ') || 'desert'
 
-  return [
+  const head = [
     `Ets el cronista oficial de "Los Hombres de Tibu", un grup de ${active.length} amics del gimnàs. Cada mes voten un MVP (el millor) i un anti-MVP (el pitjor), amb un motiu cadascun, i tenen un dossier on s'obren expedients (mèrits i faltes) als companys.`,
     `Escriu l'acta oficial ${deMonth(monthId)} en català col·loquial de Catalunya, molt divertida, original i amb mala llet sana (és tot comèdia entre amics).`,
     `Aquest mes fes-la en format de: ${style}.`,
@@ -185,24 +189,43 @@ export function aiPrompt(db: DB, monthId: string, style = AI_STYLES[Math.floor(M
       : '',
     '',
     'Motius de les paperetes (anònimes):',
-    ...(ballots.length ? ballots.map((b) => `- MVP per a ${name(b.mvp_id)}: "${b.mvp_reason}" | Anti per a ${name(b.anti_id)}: "${b.anti_reason}"`) : ['- (cap)']),
+    ...(ballots.length
+      ? ballots.map((b) => `- MVP per a ${name(b.mvp_id)}: "${cut(b.mvp_reason, 300)}" | Anti per a ${name(b.anti_id)}: "${cut(b.anti_reason, 300)}"`)
+      : ['- (cap)']),
     '',
     'Expedients del dossier aquest mes:',
-    ...(exps.length
-      ? exps.map((e) => {
-          const r = reacts(e.id)
-          const cs = db.comments.filter((c) => c.expedient_id === e.id).map((c) => `"${c.text}"`)
-          return `- [${e.kind === 'merit' ? 'MÈRIT' : 'FALTA'}] ${name(e.target_id)}: "${e.text}"${r.length ? ` (reaccions: ${r.join('')})` : ''}${cs.length ? ` · comentaris: ${cs.slice(0, 3).join(', ')}` : ''}`
-        })
-      : ['- (cap)']),
+  ]
+  const tail = [
     '',
     rows.some((x) => x.t.gym + x.t.fora > 0)
       ? `Entrenos del mes (gym i, entre parèntesis, fora): ${rows.map((x) => `${displayName(x.m)} ${fmtTotals(x.t)}`).join(', ')}.`
       : '',
     cards.length ? `Cartes especials guanyades aquest mes: ${cards.map((u) => `${u.def.name} (${name(u.memberId)})`).join(', ')}.` : '',
   ]
+  // Expedients: primer els que han tingut més reaccions, i només fins que hi càpiguen (la funció acta-ia accepta fins a 20.000 caràcters)
+  const expLines = exps
+    .map((e) => {
+      const r = reacts(e.id)
+      const cs = db.comments.filter((c) => c.expedient_id === e.id).map((c) => `"${cut(c.text, 160)}"`)
+      return {
+        score: r.length + cs.length,
+        line: `- [${e.kind === 'merit' ? 'MÈRIT' : 'FALTA'}] ${name(e.target_id)}: "${cut(e.text, 280)}"${r.length ? ` (reaccions: ${r.join('')})` : ''}${cs.length ? ` · comentaris: ${cs.slice(0, 3).join(', ')}` : ''}`,
+      }
+    })
+    .sort((a, b) => b.score - a.score)
+  let used = [...head, ...tail].join('\n').length
+  const fit: string[] = []
+  for (const { line } of expLines) {
+    if (used + line.length + 1 > AI_PROMPT_MAX - 200) break
+    fit.push(line)
+    used += line.length + 1
+  }
+  if (!expLines.length) fit.push('- (cap)')
+  else if (fit.length < expLines.length) fit.push(`- (i ${expLines.length - fit.length} expedients més, menys comentats)`)
+  return [...head, ...fit, ...tail]
     .filter((l, k, a) => l !== '' || a[k - 1] !== '')
     .join('\n')
+    .slice(0, AI_PROMPT_MAX)
 }
 
 /** Recompte en el format de sempre del WhatsApp */
