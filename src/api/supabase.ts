@@ -25,7 +25,7 @@ export function createSupabaseApi(url: string, key: string): Api {
     mode: 'supabase',
 
     async loadAll() {
-      const [members, months, trainings, awards, expedients, comments, ballots, voters, cardPhotos, trainingVotes, achievements, reactions, posts, views] = await Promise.all([
+      const [members, months, trainings, awards, expedients, comments, ballots, voters, cardPhotos, trainingVotes, achievements, reactions, posts, views, arcade] = await Promise.all([
         sb.from('members').select('*').order('name'),
         sb.from('months').select('*').order('id'),
         sb.from('trainings').select('*').order('date'),
@@ -40,6 +40,7 @@ export function createSupabaseApi(url: string, key: string): Api {
         sb.from('expedient_reactions').select('*'),
         sb.from('expedient_posts').select('day'), // RLS: només les pròpies
         sb.from('training_views').select('training_id'), // RLS: només les pròpies
+        sb.from('arcade_scores').select('*').order('created_at', { ascending: false }).limit(2000),
       ])
       return {
         members: check(members),
@@ -57,6 +58,8 @@ export function createSupabaseApi(url: string, key: string): Api {
         expedientReactions: reactions.error ? [] : reactions.data,
         myPostDays: posts.error ? [] : (posts.data as { day: string }[]).map((p) => p.day),
         myTrainingViews: views.error ? [] : (views.data as { training_id: string }[]).map((v) => v.training_id),
+        // Si encara no s'ha executat la migració de l'Arcade, no petem: els jocs funcionen sense guardar
+        arcadeScores: arcade.error ? [] : arcade.data,
       } as DB
     },
 
@@ -182,6 +185,18 @@ export function createSupabaseApi(url: string, key: string): Api {
           p_anti_reason: antiReason,
         }),
       )
+    },
+
+    async submitArcadeScore(s) {
+      const me = await this.me()
+      if (!me) throw new Error("Has d'iniciar sessió per guardar la puntuació")
+      const r = await sb.from('arcade_scores').insert({ ...s, member_id: me })
+      if (r.error)
+        throw new Error(
+          r.error.code === '42P01' || /arcade_scores/.test(r.error.message)
+            ? "Les puntuacions encara no es guarden (falta executar la migració migracio-arcade.sql a Supabase)"
+            : r.error.message,
+        )
     },
 
     async upsertMonth(m) {

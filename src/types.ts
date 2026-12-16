@@ -123,6 +123,21 @@ export interface ExpedientReaction {
   emoji: string
 }
 
+export type ArcadeGame = 'topos' | 'memori'
+
+/** Una partida de la sala Arcade (historial; el progrés es deriva d'aquí) */
+export interface ArcadeScore {
+  id: string
+  member_id: string
+  game: ArcadeGame
+  level: number
+  score: number
+  stars: number
+  duration_ms: number | null
+  detail: Record<string, unknown>
+  created_at: string
+}
+
 export interface DB {
   members: Member[]
   months: Month[]
@@ -136,6 +151,7 @@ export interface DB {
   trainingVotes: TrainingVote[]
   achievements: Achievement[]
   expedientReactions: ExpedientReaction[]
+  arcadeScores: ArcadeScore[]
   /** Dies (YYYY-MM-DD) en què l'usuari amb sessió ha publicat expedients (un per publicació) */
   myPostDays: string[]
   /** Fotos de prova que l'usuari ja ha obert (ids d'entreno) */

@@ -41,7 +41,7 @@ function seed(): DB {
     active: true,
   }))
   const by = (s: string) => members.find((m) => m.slug === s)!.id
-  const db: DB = { members, months: [], trainings: [], awards: [], expedients: [], comments: [], ballots: [], voters: [], cardPhotos: [], trainingVotes: [], achievements: [], expedientReactions: [], myPostDays: [], myTrainingViews: [] }
+  const db: DB = { members, months: [], trainings: [], awards: [], expedients: [], comments: [], ballots: [], voters: [], cardPhotos: [], trainingVotes: [], achievements: [], expedientReactions: [], arcadeScores: [], myPostDays: [], myTrainingViews: [] }
 
   BASE.forEach(([slug, , gym, fora]) => {
     db.trainings.push({ id: uid(), member_id: by(slug), date: '2026-10-16', kind: 'gym', count: gym, baseline: true, note: 'Recompte inicial 2026' })
@@ -160,6 +160,7 @@ export function createDemoApi(): Api {
         trainingVotes: db.trainingVotes ?? [],
         achievements: db.achievements ?? [],
         expedientReactions: db.expedientReactions ?? [],
+        arcadeScores: db.arcadeScores ?? [],
         myPostDays: posts.filter((p) => p.member_id === meId()).map((p) => p.day),
         myTrainingViews: JSON.parse(localStorage.getItem(`tibu-demo-views-${meId()}`) ?? '[]'),
       }
@@ -270,6 +271,14 @@ export function createDemoApi(): Api {
         d.ballots.push({ id, month_id: monthId, mvp_id: mvpId, mvp_reason: mvpReason.trim(), anti_id: antiId, anti_reason: antiReason.trim(), annulled: false })
       })
       saveLinks({ ...loadLinks(), [`${monthId}:${me}`]: id })
+    },
+    async submitArcadeScore(s) {
+      const me = meId()
+      if (!me) throw new Error("Has d'iniciar sessió per guardar la puntuació")
+      mutate((db) => {
+        db.arcadeScores = db.arcadeScores ?? []
+        db.arcadeScores.push({ ...s, id: uid(), member_id: me, created_at: new Date().toISOString() })
+      })
     },
     async upsertMonth(m) {
       requireAdmin()

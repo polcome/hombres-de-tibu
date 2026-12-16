@@ -1,4 +1,4 @@
-import type { AchievementKind, AwardType, DB, Expedient, Member, Month, Training, AuditEntry } from '../types'
+import type { AchievementKind, ArcadeScore, AwardType, DB, Expedient, Member, Month, Training, AuditEntry } from '../types'
 
 export interface Api {
   mode: 'supabase' | 'demo'
@@ -29,6 +29,8 @@ export interface Api {
   seenCards(): Promise<string[] | null>
   markCardsSeen(keys: string[]): Promise<void>
   castVote(monthId: string, mvpId: string, mvpReason: string, antiId: string, antiReason: string): Promise<void>
+  /** Desa una partida de l'Arcade del membre amb sessió */
+  submitArcadeScore(s: Omit<ArcadeScore, 'id' | 'member_id' | 'created_at'>): Promise<void>
 
   // Admin
   upsertMonth(m: Partial<Month> & { id: string }): Promise<void>

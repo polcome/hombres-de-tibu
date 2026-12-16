@@ -1,0 +1,338 @@
+/* Sala Arcade: estil propi, sense tocar index.css */
+.arcade {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.arc-title {
+  text-align: center;
+  font-size: 28px;
+}
+.arc-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.arc-center {
+  align-items: center;
+  text-align: center;
+}
+.arc-big {
+  font-size: 56px;
+  line-height: 1.1;
+}
+.arc-warning {
+  background: #3b2d00;
+  color: #ffd76a;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 13px;
+  text-align: center;
+  margin: 0;
+}
+.arc-levels {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.arc-level {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 12px 4px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg2);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.arc-level:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.arc-level:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.arc-level-n {
+  font-size: 22px;
+  font-weight: 800;
+}
+.arc-level-stars {
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+.arc-level-best {
+  font-size: 12px;
+  color: var(--muted);
+}
+.arc-ranking {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  counter-reset: arc-rank;
+}
+.arc-ranking li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 6px 10px;
+}
+.arc-ranking li::before {
+  counter-increment: arc-rank;
+  content: counter(arc-rank);
+  font-weight: 800;
+  color: var(--gold);
+  width: 18px;
+  text-align: center;
+}
+.arc-score {
+  font-size: 34px;
+  font-weight: 900;
+}
+.arc-stars {
+  font-size: 26px;
+  letter-spacing: 4px;
+}
+.arc-game {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.arc-hud {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.arc-pill {
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-weight: 700;
+  font-size: 14px;
+}
+.arc-pill-score {
+  background: linear-gradient(135deg, var(--primary), var(--primary2));
+  border-color: transparent;
+}
+.arc-pill-danger {
+  color: #fff;
+  background: var(--red);
+  border-color: transparent;
+  animation: arc-pulse 0.5s infinite alternate;
+}
+@keyframes arc-pulse {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+.arc-progress {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.arc-progress > div {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--gold));
+  transition: width 0.1s linear;
+}
+.arc-shake {
+  animation: arc-shake 0.3s;
+}
+@keyframes arc-shake {
+  25% {
+    transform: translateX(-6px);
+  }
+  75% {
+    transform: translateX(6px);
+  }
+}
+
+/* Topos */
+.arc-holes {
+  display: grid;
+  gap: 10px;
+}
+.arc-hole {
+  position: relative;
+  aspect-ratio: 0.92;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: radial-gradient(120% 90% at 50% 100%, #24306b 0%, var(--panel) 70%);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  overflow: hidden;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.arc-pit {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 8%;
+  height: 22%;
+  border-radius: 50%;
+  background: #05060f;
+  box-shadow: inset 0 6px 10px rgba(0, 0, 0, 0.9);
+}
+.arc-up {
+  position: absolute;
+  inset: 4% 2% 12%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1px;
+  animation: arc-rise 0.16s cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+@keyframes arc-rise {
+  from {
+    transform: translateY(55%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.arc-up .avatar {
+  border: 3px solid var(--line);
+}
+.arc-up-rei .avatar {
+  border-color: var(--gold);
+  box-shadow: 0 0 14px rgba(245, 200, 76, 0.75);
+}
+.arc-up-merit .avatar {
+  border-color: var(--gold);
+  filter: sepia(0.7) saturate(2.2) brightness(1.15);
+  box-shadow: 0 0 16px rgba(245, 200, 76, 0.95);
+}
+.arc-up-anti .avatar {
+  border-color: var(--red);
+}
+.arc-up-name {
+  font-weight: 800;
+  font-size: 13px;
+  line-height: 1.1;
+  text-shadow: 0 1px 3px #000;
+}
+.arc-up-tag {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.1;
+  text-align: center;
+}
+.arc-bomb {
+  font-size: 54px;
+  line-height: 1;
+}
+.arc-pop {
+  position: absolute;
+  top: 6%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-weight: 900;
+  color: var(--gold);
+  text-shadow: 0 1px 4px #000;
+  animation: arc-pop 0.75s ease-out forwards;
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 2;
+}
+.arc-pop-bad {
+  color: var(--red);
+}
+@keyframes arc-pop {
+  from {
+    opacity: 1;
+    transform: translate(-50%, 6px);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -22px);
+  }
+}
+
+/* Memori */
+.arc-frase {
+  min-height: 22px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 14px;
+}
+.arc-memory {
+  display: grid;
+  gap: 8px;
+}
+.arc-mem-card {
+  aspect-ratio: 0.82;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  perspective: 500px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  font: inherit;
+  color: var(--text);
+}
+.arc-mem-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.32s;
+}
+.arc-mem-card.open .arc-mem-inner {
+  transform: rotateY(180deg);
+}
+.arc-mem-back,
+.arc-mem-front {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+.arc-mem-back {
+  background: linear-gradient(145deg, var(--primary), var(--primary2));
+  font-size: 34px;
+}
+.arc-mem-front {
+  background: var(--panel);
+  transform: rotateY(180deg);
+}
+.arc-mem-card.matched .arc-mem-front {
+  border-color: var(--green);
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.45);
+}

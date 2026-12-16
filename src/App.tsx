@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { HashRouter, NavLink, Route, Routes, Link } from 'react-router-dom'
 import { StoreProvider, useStore } from './store'
 import { api } from './api'
@@ -15,6 +16,9 @@ import Admin from './pages/Admin'
 import Login from './pages/Login'
 import Kings from './pages/Kings'
 import { PackWatcher } from './components/CardPack'
+
+// L'Arcade va a part (lazy) perquè el bundle principal gairebé no creixi
+const Arcade = lazy(() => import('./pages/Arcade'))
 
 function Shell() {
   const { me, loading, error } = useStore()
@@ -45,6 +49,9 @@ function Shell() {
         <div className="topbar-right">
           <NavLink to="/kings" className="chip chip-kings" title="Kings">
             👑
+          </NavLink>
+          <NavLink to="/arcade" className="chip chip-kings" title="Arcade">
+            🕹️
           </NavLink>
           {me?.is_admin && (
             <NavLink to="/admin" className="chip">
@@ -83,6 +90,14 @@ function Shell() {
             <Route path="/admin" element={<Admin />} />
             <Route path="/login" element={<Login />} />
             <Route path="/kings" element={<Kings />} />
+            <Route
+              path="/arcade"
+              element={
+                <Suspense fallback={<div className="loading">Carregant… 🕹️</div>}>
+                  <Arcade />
+                </Suspense>
+              }
+            />
             <Route path="*" element={<Home />} />
           </Routes>
         )}
