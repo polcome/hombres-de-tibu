@@ -153,3 +153,71 @@ export interface GameResult {
   detail: Record<string, unknown>
   lines: string[]
 }
+
+export interface GameProps {
+  level: number
+  fun: MemberFun[]
+  onFinish: (r: GameResult) => void
+  onExit: () => void
+}
+
+export interface GlobusLevel {
+  spawnMs: number
+  speed: number
+  bombChance: number
+  size: number
+  wind: number
+  stars: [number, number, number]
+}
+
+export const GLOBUS_LEVELS: GlobusLevel[] = [
+  { spawnMs: 700, speed: 18, bombChance: 0.1, size: 64, wind: 1.5, stars: [350, 600, 900] },
+  { spawnMs: 580, speed: 24, bombChance: 0.14, size: 58, wind: 3, stars: [450, 750, 1100] },
+  { spawnMs: 470, speed: 31, bombChance: 0.18, size: 52, wind: 4.5, stars: [550, 900, 1300] },
+  { spawnMs: 380, speed: 40, bombChance: 0.22, size: 46, wind: 6, stars: [650, 1050, 1500] },
+]
+
+export interface DianaLevel {
+  spawnMs: number
+  lifeMs: number
+  maxUp: number
+  bombChance: number
+  stars: [number, number, number]
+}
+
+export const DIANA_LEVELS: DianaLevel[] = [
+  { spawnMs: 800, lifeMs: 1600, maxUp: 2, bombChance: 0.1, stars: [300, 500, 750] },
+  { spawnMs: 650, lifeMs: 1300, maxUp: 3, bombChance: 0.14, stars: [400, 650, 950] },
+  { spawnMs: 520, lifeMs: 1050, maxUp: 3, bombChance: 0.18, stars: [500, 800, 1150] },
+  { spawnMs: 420, lifeMs: 850, maxUp: 4, bombChance: 0.22, stars: [600, 950, 1400] },
+]
+
+export interface AtrapaLevel {
+  spawnMs: number
+  speed: number
+  bombChance: number
+  stars: [number, number, number]
+}
+
+export const ATRAPA_LEVELS: AtrapaLevel[] = [
+  { spawnMs: 750, speed: 28, bombChance: 0.12, stars: [300, 500, 800] },
+  { spawnMs: 620, speed: 36, bombChance: 0.16, stars: [400, 650, 1000] },
+  { spawnMs: 500, speed: 46, bombChance: 0.2, stars: [500, 800, 1200] },
+  { spawnMs: 400, speed: 58, bombChance: 0.24, stars: [600, 950, 1400] },
+]
+
+export interface VolLevel {
+  speed: number
+  gap: number
+  gravity: number
+  flap: number
+  spacing: number
+  stars: [number, number, number]
+}
+
+export const VOL_LEVELS: VolLevel[] = [
+  { speed: 128, gap: 168, gravity: 980, flap: 335, spacing: 205, stars: [120, 220, 350] },
+  { speed: 152, gap: 152, gravity: 1050, flap: 345, spacing: 195, stars: [150, 280, 450] },
+  { speed: 178, gap: 138, gravity: 1120, flap: 355, spacing: 185, stars: [180, 330, 550] },
+  { speed: 208, gap: 124, gravity: 1200, flap: 365, spacing: 175, stars: [220, 400, 650] },
+]

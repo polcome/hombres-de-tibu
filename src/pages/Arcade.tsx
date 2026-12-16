@@ -1,4 +1,4 @@
-// Sala Arcade (Fase 1): Topos i Memori amb les cares dels membres.
+// Sala Arcade: jocs d'habilitat amb les cares dels membres.
 // Entrada discreta des de la barra de dalt (🕹️, al costat de Kings).
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -8,12 +8,21 @@ import { useStore } from '../store'
 import type { ArcadeGame } from '../types'
 import Topos from '../arcade/Topos'
 import Memori from '../arcade/Memori'
-import { bestOf, levelUnlocked, memberFun, ranking, type GameResult } from '../arcade/logic'
+import Globus from '../arcade/Globus'
+import Diana from '../arcade/Diana'
+import Atrapa from '../arcade/Atrapa'
+import Vol from '../arcade/Vol'
+import { bestOf, levelUnlocked, memberFun, ranking, type GameProps, type GameResult } from '../arcade/logic'
+import type { ComponentType } from 'react'
 import '../arcade/arcade.css'
 
-const GAMES: { id: ArcadeGame; icon: string; name: string; desc: string }[] = [
-  { id: 'topos', icon: '🔨', name: 'Topos', desc: 'Pica les cares que surtin. El Rei de les faltes val or; el dels mèrits, ni tocar-lo.' },
-  { id: 'memori', icon: '🃏', name: 'Memori', desc: 'Parelles de cares amb les gràcies del dossier de cadascú.' },
+const GAMES: { id: ArcadeGame; icon: string; name: string; desc: string; component: ComponentType<GameProps> }[] = [
+  { id: 'topos', icon: '🔨', name: 'Topos', desc: 'Pica les cares que surtin. El Rei de les faltes val or; el dels mèrits, ni tocar-lo.', component: Topos },
+  { id: 'memori', icon: '🃏', name: 'Memori', desc: 'Parelles de cares amb les gràcies del dossier de cadascú.', component: Memori },
+  { id: 'globus', icon: '🎈', name: 'Globus', desc: 'Rebenta globus abans que s\'escapin. Les bombes, ni mirar-les.', component: Globus },
+  { id: 'diana', icon: '🎯', name: 'Diana', desc: 'Punteria i reflexos: toca les dianes abans que desapareguin.', component: Diana },
+  { id: 'atrapa', icon: '🧺', name: 'Atrapa', desc: 'Arrossega la cistella i atrapa tot el que cau, menys les bombes.', component: Atrapa },
+  { id: 'vol', icon: '🪽', name: 'Vol', desc: 'Toca per pujar i passa entre els obstacles sense estavellar-te.', component: Vol },
 ]
 
 const stars = (n: number) => '⭐'.repeat(n) + '☆'.repeat(Math.max(0, 3 - n))
@@ -60,7 +69,10 @@ export default function Arcade() {
     return (
       <div className="arcade">
         <h1 className="arc-title">🕹️ Arcade</h1>
-        {playing.game === 'topos' ? <Topos key={round} {...props} /> : <Memori key={round} {...props} />}
+        {(() => {
+          const Game = GAMES.find((g) => g.id === playing.game)?.component ?? Topos
+          return <Game key={round} {...props} />
+        })()}
       </div>
     )
   }

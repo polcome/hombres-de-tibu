@@ -123,7 +123,7 @@ export interface ExpedientReaction {
   emoji: string
 }
 
-export type ArcadeGame = 'topos' | 'memori'
+export type ArcadeGame = 'topos' | 'memori' | 'globus' | 'diana' | 'atrapa' | 'vol'
 
 /** Una partida de la sala Arcade (historial; el progrés es deriva d'aquí) */
 export interface ArcadeScore {

@@ -194,7 +194,7 @@ export function createSupabaseApi(url: string, key: string): Api {
       if (r.error)
         throw new Error(
           r.error.code === '42P01' || /arcade_scores/.test(r.error.message)
-            ? "Les puntuacions encara no es guarden (falta executar la migració migracio-arcade.sql a Supabase)"
+            ? "Les puntuacions encara no es guarden (falta executar la migració de l'Arcade a Supabase (migracio-arcade.sql / migracio-arcade-jocs.sql))"
             : r.error.message,
         )
     },
