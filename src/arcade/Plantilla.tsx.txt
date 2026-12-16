@@ -1,0 +1,68 @@
+// Plantilla de joc per a la Sala Arcade.
+// Copia aquest fitxer a src/arcade/ElTeuJoc.tsx (sense .txt) i fes-lo teu.
+// Guia completa: src/arcade/README.md
+import { useRef, useState } from 'react'
+import { starsFor, type GameProps } from './logic'
+
+// Llindars d'estrelles per nivell (1-4): ajusta'ls jugant-hi tu primer
+const STARS: [number, number, number][] = [
+  [100, 200, 300],
+  [150, 250, 350],
+  [200, 300, 400],
+  [250, 350, 450],
+]
+
+export default function ElTeuJoc({ level, fun, onFinish, onExit }: GameProps) {
+  const [phase, setPhase] = useState<'ready' | 'playing'>('ready')
+  const [score, setScore] = useState(0)
+  const startedAt = useRef(0)
+  void fun // les cares dels membres: fun[i].member, fun[i].name, fun[i].etiqueta…
+
+  function finish(finalScore: number) {
+    onFinish({
+      score: finalScore,
+      stars: starsFor(finalScore, STARS[level - 1]),
+      durationMs: Date.now() - startedAt.current,
+      detail: { exemple: true },
+      lines: [`🎉 Has fet ${finalScore} punts. Crack.`],
+    })
+  }
+
+  if (phase === 'ready')
+    return (
+      <div className="arc-card arc-center">
+        <div className="arc-big">🕹️</div>
+        <h2>El teu joc · Nivell {level}</h2>
+        <p className="muted">Explica aquí com es juga, amb gràcia.</p>
+        <button
+          className="btn btn-primary btn-big"
+          onClick={() => {
+            startedAt.current = Date.now()
+            setPhase('playing')
+          }}
+        >
+          ▶ Comença
+        </button>
+        <button className="btn" onClick={onExit}>
+          ← Tornar
+        </button>
+      </div>
+    )
+
+  return (
+    <div className="arc-game">
+      <div className="arc-hud">
+        <span className="arc-pill arc-pill-score">⭐ {score}</span>
+      </div>
+      <div className="arc-card arc-center">
+        <p className="muted">Aquí va la teva mecànica. Que sigui graciosa i amb cares.</p>
+        <button className="btn" onClick={() => setScore((s) => s + 10)}>
+          +10 punts (exemple)
+        </button>
+        <button className="btn btn-primary" onClick={() => finish(score)}>
+          Acaba la partida
+        </button>
+      </div>
+    </div>
+  )
+}

@@ -6,24 +6,9 @@ import { api } from '../api'
 import { Avatar } from '../components/Avatar'
 import { useStore } from '../store'
 import type { ArcadeGame } from '../types'
-import Topos from '../arcade/Topos'
-import Memori from '../arcade/Memori'
-import Globus from '../arcade/Globus'
-import Diana from '../arcade/Diana'
-import Atrapa from '../arcade/Atrapa'
-import Vol from '../arcade/Vol'
-import { bestOf, levelUnlocked, memberFun, ranking, type GameProps, type GameResult } from '../arcade/logic'
-import type { ComponentType } from 'react'
+import { ARCADE_GAMES } from '../arcade/registry'
+import { bestOf, levelUnlocked, memberFun, ranking, type GameResult } from '../arcade/logic'
 import '../arcade/arcade.css'
-
-const GAMES: { id: ArcadeGame; icon: string; name: string; desc: string; component: ComponentType<GameProps> }[] = [
-  { id: 'topos', icon: '🔨', name: 'Topos', desc: 'Pica les cares que surtin. El Rei de les faltes val or; el dels mèrits, ni tocar-lo.', component: Topos },
-  { id: 'memori', icon: '🃏', name: 'Memori', desc: 'Parelles de cares amb les gràcies del dossier de cadascú.', component: Memori },
-  { id: 'globus', icon: '🎈', name: 'Globus', desc: 'Rebenta globus abans que s\'escapin. Les bombes, ni mirar-les.', component: Globus },
-  { id: 'diana', icon: '🎯', name: 'Diana', desc: 'Punteria i reflexos: toca les dianes abans que desapareguin.', component: Diana },
-  { id: 'atrapa', icon: '🧺', name: 'Atrapa', desc: 'Arrossega la cistella i atrapa tot el que cau, menys les bombes.', component: Atrapa },
-  { id: 'vol', icon: '🪽', name: 'Vol', desc: 'Toca per pujar i passa entre els obstacles sense estavellar-te.', component: Vol },
-]
 
 const stars = (n: number) => '⭐'.repeat(n) + '☆'.repeat(Math.max(0, 3 - n))
 
@@ -70,7 +55,7 @@ export default function Arcade() {
       <div className="arcade">
         <h1 className="arc-title">🕹️ Arcade</h1>
         {(() => {
-          const Game = GAMES.find((g) => g.id === playing.game)?.component ?? Topos
+          const Game = ARCADE_GAMES.find((g) => g.id === playing.game)?.component ?? ARCADE_GAMES[0].component
           return <Game key={round} {...props} />
         })()}
       </div>
@@ -91,7 +76,7 @@ export default function Arcade() {
         <div className="arc-card arc-center arc-result">
           <div className="arc-big">{result.stars >= 3 ? '🏆' : result.stars >= 1 ? '🎉' : '💀'}</div>
           <h2>
-            {GAMES.find((g) => g.id === result.game)?.name} · Nivell {result.level}
+            {ARCADE_GAMES.find((g) => g.id === result.game)?.name} · Nivell {result.level}
           </h2>
           <div className="arc-score">{result.score} punts</div>
           <div className="arc-stars">{stars(result.stars)}</div>
@@ -135,7 +120,7 @@ export default function Arcade() {
         </div>
       )}
 
-      {GAMES.map((g) => (
+      {ARCADE_GAMES.map((g) => (
         <section key={g.id} className="arc-card">
           <h2>
             {g.icon} {g.name}
