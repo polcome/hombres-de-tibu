@@ -221,3 +221,64 @@ export const VOL_LEVELS: VolLevel[] = [
   { speed: 178, gap: 138, gravity: 1120, flap: 355, spacing: 185, stars: [180, 330, 550] },
   { speed: 208, gap: 124, gravity: 1200, flap: 365, spacing: 175, stars: [220, 400, 650] },
 ]
+
+export interface PolichoLevel {
+  place: string
+  desc: string
+  seconds: number
+  spawnMs: number
+  speed: number
+  onlyRoncola: boolean
+  /** A la WOW, vomitar vol dir córrer al lavabo i perdre segons */
+  bathroom: boolean
+  boss: boolean
+  stars: [number, number, number]
+}
+
+// Els 4 nivells de l'Arcade fan de fases: bar, WOW, barreja ràpida i boss Pitu
+export const POLICHO_LEVELS: PolichoLevel[] = [
+  {
+    place: '🍺 Bar Bufalvent',
+    desc: 'Cerveses i roncoles al Bar Bufalvent. En Marc Sierra, en Bernat i en Peña passegen per allà… i si en Policho vomita, algú quedarà pringat.',
+    seconds: 45,
+    spawnMs: 650,
+    speed: 34,
+    onlyRoncola: false,
+    bathroom: false,
+    boss: false,
+    stars: [250, 400, 550],
+  },
+  {
+    place: '🪩 Discoteca WOW',
+    desc: 'A la WOW només cauen roncoles. Si l’estómac peta, en Policho surt corrent al lavabo i perd uns segons entre arcades.',
+    seconds: 40,
+    spawnMs: 600,
+    speed: 38,
+    onlyRoncola: true,
+    bathroom: true,
+    boss: false,
+    stars: [250, 380, 520],
+  },
+  {
+    place: '🍺🪩 Bar Bufalvent → WOW',
+    desc: 'La nit s’escalfa: tot cau més ràpid, els amics tornen a estar en perill i el lavabo de la WOW ja fa cua.',
+    seconds: 40,
+    spawnMs: 500,
+    speed: 46,
+    onlyRoncola: false,
+    bathroom: false,
+    boss: false,
+    stars: [300, 450, 600],
+  },
+  {
+    place: '👑 Boss final: Pitu',
+    desc: 'Duel de roncoles contra en Pitu, que beu sol cada cop més ràpid. Si en Policho va al lavabo, en Pitu continua sumant.',
+    seconds: 30,
+    spawnMs: 550,
+    speed: 42,
+    onlyRoncola: true,
+    bathroom: true,
+    boss: true,
+    stars: [250, 400, 550],
+  },
+]

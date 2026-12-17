@@ -806,13 +806,13 @@ end $$;
 notify pgrst, 'reload schema';
 
 -- ---------------------------------------------------------------------
--- Sala Arcade: historial de partides (Topos, Memori, Globus, Diana, Atrapa i Vol)
+-- Sala Arcade: historial de partides (Policho, Topos, Memori, Globus, Diana, Atrapa i Vol)
 -- (mateix bloc que migracio-arcade.sql; el progrés es deriva al client)
 -- ---------------------------------------------------------------------
 create table if not exists arcade_scores (
   id uuid primary key default gen_random_uuid(),
   member_id uuid not null references members(id) on delete cascade,
-  game text not null check (game in ('topos', 'memori', 'globus', 'diana', 'atrapa', 'vol')),
+  game text not null check (game in ('policho', 'topos', 'memori', 'globus', 'diana', 'atrapa', 'vol')),
   level int not null check (level between 1 and 4),
   score int not null check (score >= 0 and score <= 100000),
   stars int not null default 0 check (stars between 0 and 3),

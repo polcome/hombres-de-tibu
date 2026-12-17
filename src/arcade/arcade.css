@@ -486,3 +486,101 @@
   cursor: pointer;
   background: #16235c;
 }
+
+/* Policho: Missió Cervesa */
+.arc-stage-bar {
+  background: linear-gradient(180deg, #3a2410 0%, #241a2e 62%, #123524 100%);
+  cursor: grab;
+}
+.arc-stage-wow {
+  background: linear-gradient(180deg, #2b0a3d 0%, #12082e 58%, #0d2b3d 100%);
+  cursor: grab;
+}
+.arc-policho-sign {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-weight: 900;
+  font-size: 20px;
+  color: var(--gold);
+  text-shadow: 0 0 12px rgba(245, 200, 76, 0.8), 0 2px 4px #000;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.arc-policho-place {
+  font-weight: 900;
+  color: var(--gold);
+  margin: 4px 0;
+}
+.arc-policho-stomach {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 14px;
+}
+.arc-progress-stomach {
+  flex: 1;
+}
+.arc-progress-stomach > div {
+  background: linear-gradient(90deg, #65a30d, #a3e635, #dc2626);
+}
+.arc-policho-wc {
+  position: absolute;
+  right: 10px;
+  bottom: 64px;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-weight: 900;
+  pointer-events: none;
+}
+.arc-policho-friend {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 12px;
+  font-weight: 700;
+  text-shadow: 0 1px 3px #000;
+  pointer-events: none;
+  z-index: 2;
+}
+.arc-policho-splashed .avatar {
+  filter: hue-rotate(70deg) saturate(2);
+  border: 3px solid #65a30d;
+}
+.arc-policho-splash {
+  font-size: 22px;
+}
+.arc-policho-boss {
+  position: absolute;
+  left: 12px;
+  top: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 12px;
+  font-weight: 900;
+  text-shadow: 0 1px 3px #000;
+  pointer-events: none;
+  z-index: 2;
+}
+.arc-policho-boss .avatar {
+  border: 3px solid var(--red);
+}
+.arc-pill-duel {
+  background: rgba(220, 38, 38, 0.25);
+  border-color: var(--red);
+}
+.arc-policho-phrase {
+  text-align: center;
+  font-weight: 800;
+  margin: 0;
+}

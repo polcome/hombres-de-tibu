@@ -6,6 +6,7 @@ import { api } from '../api'
 import { Avatar } from '../components/Avatar'
 import { useStore } from '../store'
 import type { ArcadeGame } from '../types'
+import Policho from '../arcade/Policho'
 import Topos from '../arcade/Topos'
 import Memori from '../arcade/Memori'
 import Globus from '../arcade/Globus'
@@ -17,6 +18,7 @@ import type { ComponentType } from 'react'
 import '../arcade/arcade.css'
 
 const GAMES: { id: ArcadeGame; icon: string; name: string; desc: string; component: ComponentType<GameProps> }[] = [
+  { id: 'policho', icon: '🍺', name: 'Policho: Missió Cervesa', desc: 'Del Bar Bufalvent a la discoteca WOW contra el boss Pitu. Cerveses, roncoles i vomitades amb víctimes.', component: Policho },
   { id: 'topos', icon: '🔨', name: 'Topos', desc: 'Pica les cares que surtin. El Rei de les faltes val or; el dels mèrits, ni tocar-lo.', component: Topos },
   { id: 'memori', icon: '🃏', name: 'Memori', desc: 'Parelles de cares amb les gràcies del dossier de cadascú.', component: Memori },
   { id: 'globus', icon: '🎈', name: 'Globus', desc: 'Rebenta globus abans que s\'escapin. Les bombes, ni mirar-les.', component: Globus },
